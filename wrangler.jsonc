@@ -1,0 +1,9 @@
+{
+  "name": "collaborative-playlist",
+  "main": "src/server/index.ts",
+  "observability": { "enabled": true },
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/parties/*", "/health"] },
+  "durable_objects": { "bindings": [ { "name": "Lobby", "class_name": "Lobby" }, { "name": "Room", "class_name": "Room" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["Lobby", "Room"] } ]
+}
