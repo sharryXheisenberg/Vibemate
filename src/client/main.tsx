@@ -51,7 +51,7 @@ function Lobby({ waiting, onStart, onMatch, onCancel }: { waiting: boolean; onSt
     {waiting ? <><div className="vinyl my-4" aria-hidden /><p className="text-2xl font-black">Finding your music twin…</p><button onClick={onCancel}>Cancel</button></> : <>
       <p className="card enter max-w-md p-5 text-center">Chat and share music with a stranger. For ages 18 and over. Be respectful and share nothing personal.</p>
       <p className="text-sm opacity-70">Privacy: chat and playlist are deleted when the room ends. Only anonymous totals are kept. Cloudflare and YouTube process visitor data under their own policies.</p>
-      <button className="primary enter text-lg" onClick={onStart}>I’m 18+, start session</button></>}
+      <button className="primary enter text-lg" onClick={onStart}>Let’s start</button></>}
   </>;
 }
 
@@ -141,7 +141,7 @@ function App() {
   useEffect(() => store.set("match", typeof view === "string" ? "home" : view), [view]);
   const home = () => setView("home"), wait = () => setView("waiting");
   return <main className="mx-auto flex max-w-5xl flex-col items-center gap-4 p-4">
-    <h1 className="text-4xl sm:text-5xl">Live Collaborative Playlist 🎧</h1>
+    <h1 className="text-4xl sm:text-5xl">Vibemate 🎧</h1>
     {typeof view === "string"
       ? <Lobby waiting={view === "waiting"} onStart={wait} onMatch={setView} onCancel={home} />
       : <Room key={view.roomId} match={view} onNext={wait} onLeave={home} />}
